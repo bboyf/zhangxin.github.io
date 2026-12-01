@@ -12,6 +12,7 @@
     "date": "2026-11-16"
   },
   {
+<<<<<<< HEAD
     "url": "https://arxiv.org/abs/2611.27860v1",
     "source": "Who Grades the Agent? Privilege Separation for Coding-Agent Benchmarks",
     "title": "评测 Agent 之前，先把裁判挪出沙箱",
@@ -22,5 +23,17 @@
     "source": "加州起诉 OpenAI：说起来你可能不信，是模型先动的手",
     "title": "别把钥匙复制给子 Agent",
     "date": "2026-11-23"
+=======
+    "url": "https://arxiv.org/abs/2611.34813v1",
+    "source": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+    "title": "可验证的中间产物才是分水岭",
+    "date": "2026-11-26"
+  },
+  {
+    "url": "https://arxiv.org/abs/2611.34920v1",
+    "source": "$μ$-Bench: Benchmarking Multi-User Task Completion in Shared Interaction Voice Agents",
+    "title": "多用户 agent 的坑多半在漏嘴，不在听懂",
+    "date": "2026-11-26"
+>>>>>>> origin/blog/auto-2026-11-26-0947
   }
 ]
