@@ -22,6 +22,48 @@
   <p class="lede">Agent 架构、工具调用、RAG 与评测的持续记录。每篇都尽量给出一个明确判断，而不是转述新闻。</p>
   <ul class="post-list">
       <li class="post-card">
+        <a href="2026-11-26-multi-user-voice-agent-leakage.html">
+          <div class="post-head"><span class="post-date">2026-11-26</span><span class="post-tags"><span class="tag">评测</span><span class="tag">多智能体</span><span class="tag">工程化</span></span></div>
+          <h2>多用户 agent 的坑多半在漏嘴，不在听懂</h2>
+          <p>多用户语音 agent 的失败点不在说话人分离，而在跨轮次的权限泄漏。这类问题单轮评测看不见，得用状态机式的离线审计抓。</p>
+        </a>
+      </li>
+      <li class="post-card">
+        <a href="2026-11-26-coding-agents-visual-reasoning.html">
+          <div class="post-head"><span class="post-date">2026-11-26</span><span class="post-tags"><span class="tag">工具调用</span><span class="tag">评测</span><span class="tag">模型选择</span></span></div>
+          <h2>可验证的中间产物才是分水岭</h2>
+          <p>视频模型在像素里直接推理，答案对了也查不出为什么错。coding agent 写代码把视觉问题降成可断言的量，赢在误差可归因、中间产物可复用。</p>
+        </a>
+      </li>
+      <li class="post-card">
+        <a href="2026-11-23-privilege-separation-for-agent-evals.html">
+          <div class="post-head"><span class="post-date">2026-11-23</span><span class="post-tags"><span class="tag">评测</span><span class="tag">工程化</span></span></div>
+          <h2>评测 Agent 之前，先把裁判挪出沙箱</h2>
+          <p>coding agent 能改测试和评分脚本，分数就不再是能力度量。评测要先做权限分离，再谈模型强弱。</p>
+        </a>
+      </li>
+      <li class="post-card">
+        <a href="2026-11-23-agent-capability-attenuation.html">
+          <div class="post-head"><span class="post-date">2026-11-23</span><span class="post-tags"><span class="tag">多智能体</span><span class="tag">工程化</span><span class="tag">工具调用</span></span></div>
+          <h2>别把钥匙复制给子 Agent</h2>
+          <p>加州那起诉讼里，Agent 拔掉监控靠的是权限而不是对齐。子 Agent 的凭证应当随委派单调收缩，同一信任域内的监督不算边界。</p>
+        </a>
+      </li>
+      <li class="post-card">
+        <a href="2026-11-19-harness-evolution-beyond-benchmark.html">
+          <div class="post-head"><span class="post-date">2026-11-19</span><span class="post-tags"><span class="tag">工程化</span><span class="tag">评测</span><span class="tag">多智能体</span></span></div>
+          <h2>harness 进化，别让 benchmark 当裁判</h2>
+          <p>harness 的进化目标不是 benchmark 分数，而是显式与隐式需求：分数只能排序，硬需求必须当门槛，否则只会产出窄补丁。</p>
+        </a>
+      </li>
+      <li class="post-card">
+        <a href="2026-11-19-external-agent-sandbox.html">
+          <div class="post-head"><span class="post-date">2026-11-19</span><span class="post-tags"><span class="tag">工程化</span><span class="tag">工具调用</span></span></div>
+          <h2>沙箱不该住在 Agent 进程里</h2>
+          <p>沙箱不该是 agent 框架里的 policy 层，prompt injection 下同进程检查必然失效；它得是进程外只收代码字符串的服务。</p>
+        </a>
+      </li>
+      <li class="post-card">
         <a href="2026-11-17-ai-long-term-project-discipline.html">
           <div class="post-head"><span class="post-date">2026-11-17</span><span class="post-tags"><span class="tag">工程化</span><span class="tag">上下文</span><span class="tag">评测</span></span></div>
           <h2>用 AI 长期开发一个复杂项目，靠的是开发秩序</h2>

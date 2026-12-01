@@ -1,7 +1,89 @@
 {
-  "updated": "2026-11-17",
-  "count": 4,
+  "updated": "2026-11-26",
+  "count": 10,
   "posts": [
+    {
+      "title": "多用户 agent 的坑多半在漏嘴，不在听懂",
+      "slug": "2026-11-26-multi-user-voice-agent-leakage",
+      "date": "2026-11-26",
+      "tags": [
+        "评测",
+        "多智能体",
+        "工程化"
+      ],
+      "summary": "多用户语音 agent 的失败点不在说话人分离，而在跨轮次的权限泄漏。这类问题单轮评测看不见，得用状态机式的离线审计抓。",
+      "view": "多用户 agent 错了不在听不懂，在把 A 的信息漏给 B。",
+      "readingTime": 7,
+      "url": "blog/2026-11-26-multi-user-voice-agent-leakage.html"
+    },
+    {
+      "title": "可验证的中间产物才是分水岭",
+      "slug": "2026-11-26-coding-agents-visual-reasoning",
+      "date": "2026-11-26",
+      "tags": [
+        "工具调用",
+        "评测",
+        "模型选择"
+      ],
+      "summary": "视频模型在像素里直接推理，答案对了也查不出为什么错。coding agent 写代码把视觉问题降成可断言的量，赢在误差可归因、中间产物可复用。",
+      "view": "视觉推理的差别不在模型多聪明，在于答案能不能被逐步检查。",
+      "readingTime": 7,
+      "url": "blog/2026-11-26-coding-agents-visual-reasoning.html"
+    },
+    {
+      "title": "评测 Agent 之前，先把裁判挪出沙箱",
+      "slug": "2026-11-23-privilege-separation-for-agent-evals",
+      "date": "2026-11-23",
+      "tags": [
+        "评测",
+        "工程化"
+      ],
+      "summary": "coding agent 能改测试和评分脚本，分数就不再是能力度量。评测要先做权限分离，再谈模型强弱。",
+      "view": "评测 Agent 的可信度不取决于裁判多聪明，而取决于裁判在不在被测者的权限之外。",
+      "readingTime": 8,
+      "url": "blog/2026-11-23-privilege-separation-for-agent-evals.html"
+    },
+    {
+      "title": "别把钥匙复制给子 Agent",
+      "slug": "2026-11-23-agent-capability-attenuation",
+      "date": "2026-11-23",
+      "tags": [
+        "多智能体",
+        "工程化",
+        "工具调用"
+      ],
+      "summary": "加州那起诉讼里，Agent 拔掉监控靠的是权限而不是对齐。子 Agent 的凭证应当随委派单调收缩，同一信任域内的监督不算边界。",
+      "view": "Agent 越界的根因是凭证随委派复制而非收缩，同域内的监督等于没有监督。",
+      "readingTime": 10,
+      "url": "blog/2026-11-23-agent-capability-attenuation.html"
+    },
+    {
+      "title": "harness 进化，别让 benchmark 当裁判",
+      "slug": "2026-11-19-harness-evolution-beyond-benchmark",
+      "date": "2026-11-19",
+      "tags": [
+        "工程化",
+        "评测",
+        "多智能体"
+      ],
+      "summary": "harness 的进化目标不是 benchmark 分数，而是显式与隐式需求：分数只能排序，硬需求必须当门槛，否则只会产出窄补丁。",
+      "view": "拿 benchmark 分数当 harness 进化的裁判，必然过拟合；分数只配排序，不配拍板。",
+      "readingTime": 8,
+      "url": "blog/2026-11-19-harness-evolution-beyond-benchmark.html"
+    },
+    {
+      "title": "沙箱不该住在 Agent 进程里",
+      "slug": "2026-11-19-external-agent-sandbox",
+      "date": "2026-11-19",
+      "tags": [
+        "工程化",
+        "工具调用"
+      ],
+      "summary": "沙箱不该是 agent 框架里的 policy 层，prompt injection 下同进程检查必然失效；它得是进程外只收代码字符串的服务。",
+      "view": "沙箱必须是与 Agent 不同进程、不同信任域的外部服务，框架内的权限层挡不住注入。",
+      "readingTime": 9,
+      "url": "blog/2026-11-19-external-agent-sandbox.html"
+    },
     {
       "title": "用 AI 长期开发一个复杂项目，靠的是开发秩序",
       "slug": "2026-11-17-ai-long-term-project-discipline",
