@@ -167,6 +167,14 @@ const used = existsSync(usedPath) ? JSON.parse(readFileSync(usedPath, 'utf8')) :
 const usedNow = [];
 const usedUrls = new Set(used.map((u) => u.url).filter(Boolean));
 
+// 已发布文章里的 source 也算用过：即使 topics-used.json 丢过内容也不会重复写同一个源
+if (existsSync(POSTS_DIR)) {
+  for (const file of readdirSync(POSTS_DIR).filter((f) => f.endsWith('.md'))) {
+    const src = parseFrontmatter(readFileSync(join(POSTS_DIR, file), 'utf8')).data.source;
+    if (src) usedUrls.add(String(src));
+  }
+}
+
 const skip = new Set((process.env.SKIP_TOPICS || '').split('|').filter(Boolean));
 const pool = candidates
   .filter((c) => !skip.has(c.title) && !(c.url && usedUrls.has(c.url)))
@@ -233,4 +241,4 @@ if (usedNow.length) {
   writeFileSync(usedPath, JSON.stringify([...used, ...usedNow].slice(-200), null, 2) + '\n', 'utf8');
 }
 console.log(`\n本次生成 ${created.length} 篇`);
-if (!created.length) process.exitCode = 1;
+// 没有新文章不算失败：可能是候选都写过了，或校验没通过（日志里已有原因）
