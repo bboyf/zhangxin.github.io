@@ -57,6 +57,7 @@ jobs:
             exit 0
           fi
           git commit -m "blog: 重新生成页面 [skip ci]"
+          git pull --rebase -q origin master || true
           git push
 
   # 每周采集 + 生成 + 自检 + 直接发布（不再等人审 PR）
@@ -96,4 +97,5 @@ jobs:
             exit 0
           fi
           git commit -m "blog: $(date +%F) 自动发布"
+          git pull --rebase -q origin master || true
           git push
