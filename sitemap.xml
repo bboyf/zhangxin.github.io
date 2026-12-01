@@ -7,6 +7,12 @@
     </url>
 <!-- blog:start -->
     <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-26-multi-user-voice-agent-leakage.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-26-coding-agents-visual-reasoning.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-23-privilege-separation-for-agent-evals.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-23-agent-capability-attenuation.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-19-harness-evolution-beyond-benchmark.html</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-19-external-agent-sandbox.html</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-17-ai-long-term-project-discipline.html</loc><lastmod>2026-11-17</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-16-long-horizon-agent-forgetting.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-16-learned-memory-over-vector-store.html</loc><lastmod>2026-11-16</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
