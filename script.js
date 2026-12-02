@@ -61,6 +61,86 @@
             onScroll();
         }
 
+        // === 联系表单：AJAX 提交 + 成功态（不跳页） ===
+        (function initContactForm() {
+            var form = document.querySelector('.contact-form');
+            if (!form) return;
+
+            var successEl = document.getElementById('formSuccess');
+            var statusEl = document.getElementById('formStatus');
+            var submitBtn = form.querySelector('.contact-submit');
+            var againBtn = document.getElementById('formAgain');
+            var btnLabel = submitBtn ? submitBtn.textContent : '发送消息';
+            var endpoint = 'https://formsubmit.co/ajax/zx1732985615@163.com';
+
+            function setBusy(busy) {
+                if (!submitBtn) return;
+                submitBtn.disabled = busy;
+                submitBtn.textContent = busy ? '正在发送…' : btnLabel;
+            }
+
+            function setError(msg) {
+                if (!statusEl) return;
+                statusEl.textContent = msg;
+                statusEl.classList.toggle('error', !!msg);
+            }
+
+            function showSuccess() {
+                form.reset();
+                setError('');
+                form.classList.add('is-sent');
+                if (successEl) {
+                    successEl.hidden = false;
+                    successEl.classList.remove('in');
+                    void successEl.offsetWidth; // 重排一次，让动画可以重复播放
+                    successEl.classList.add('in');
+                    if (successEl.focus) successEl.focus({ preventScroll: true });
+                }
+            }
+
+            if (againBtn) {
+                againBtn.addEventListener('click', function () {
+                    form.classList.remove('is-sent');
+                    if (successEl) {
+                        successEl.classList.remove('in');
+                        successEl.hidden = true;
+                    }
+                    var first = form.querySelector('input[name="name"]');
+                    if (first) first.focus();
+                });
+            }
+
+            form.addEventListener('submit', function (e) {
+                // 没有 fetch 时退回原生提交（FormSubmit 表单页）
+                if (!window.fetch || !window.FormData) return;
+                e.preventDefault();
+                setError('');
+                setBusy(true);
+
+                var payload = {};
+                new FormData(form).forEach(function (value, key) {
+                    payload[key] = value;
+                });
+
+                fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload)
+                })
+                    .then(function (res) { return res.json(); })
+                    .then(function (data) {
+                        if (data && String(data.success) === 'true') {
+                            showSuccess();
+                        } else {
+                            setError('发送没成功，可以直接发邮件给我：zx1732985615@163.com');
+                        }
+                    })
+                    .catch(function () {
+                        setError('网络好像不太行，可以直接发邮件给我：zx1732985615@163.com');
+                    })
+                    .then(function () { setBusy(false); });
+            });
+        })();
         // === 动画初始化（库缺失或用户偏好减少动效时整体跳过） ===
         var useMotion = hasLibs && !reduceMotion;
 

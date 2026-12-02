@@ -915,6 +915,107 @@ a {
     transform: translateY(-1px);
 }
 
+
+/* 提交状态与成功面板 */
+.form-status {
+    display: none;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: #f87171;
+}
+
+.form-status.error {
+    display: block;
+}
+
+.contact-form.is-sent > *:not(.form-success) {
+    display: none;
+}
+
+.contact-form.is-sent {
+    justify-content: center;
+    min-height: 380px;
+}
+
+.form-success {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+    outline: none;
+}
+
+.form-success.in {
+    display: flex;
+    animation: fsIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fs-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 0.6rem;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.14);
+    box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.06);
+    color: #4ade80;
+}
+
+.fs-icon .ico {
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+}
+
+.form-success h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+.form-success p {
+    font-size: 0.85rem;
+    color: #9ca3af;
+    max-width: 24em;
+}
+
+.form-again {
+    margin-top: 0.9rem;
+    padding: 0.5rem 1.15rem;
+    border: 1px solid rgba(227, 225, 220, 0.25);
+    border-radius: 999px;
+    background: transparent;
+    color: #E3E1DC;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background 250ms, color 250ms, border-color 250ms;
+}
+
+.form-again:hover {
+    background: #E3E1DC;
+    color: #121212;
+    border-color: #E3E1DC;
+}
+
+@keyframes fsIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .form-success.in {
+        animation: none;
+    }
+}
 .footer-bottom {
     display: flex;
     align-items: center;
