@@ -141,6 +141,19 @@
                     .then(function () { setBusy(false); });
             });
         })();
+        // === 头像眨眼：页面出现后眨一次，之后保持睁眼 ===
+        (function initAvatarWink() {
+            if (!window.matchMedia) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var start = function () {
+                window.setTimeout(function () {
+                    document.body.classList.add('wink-once');
+                }, 650);
+            };
+            if (document.readyState === 'complete') start();
+            else window.addEventListener('load', start, { once: true });
+        })();
+
         // === 动画初始化（库缺失或用户偏好减少动效时整体跳过） ===
         var useMotion = hasLibs && !reduceMotion;
 
