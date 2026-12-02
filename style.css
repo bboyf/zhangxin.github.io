@@ -202,13 +202,16 @@ a {
 .hero-content {
     position: relative;
     z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     color: #fff;
 }
 
 .hero-title {
     font-family: var(--font-display);
-    font-size: 12vw;
+    font-size: 9vw;
     font-weight: 700;
     line-height: 1;
     overflow: hidden;
@@ -229,6 +232,60 @@ a {
     letter-spacing: 0.2em;
     opacity: 0.8;
     margin-top: 1.5rem;
+}
+
+/* Hero 头像 */
+.hero-avatar {
+    position: relative;
+    width: min(38vw, 230px);
+    aspect-ratio: 1312 / 1199;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 1.4rem;
+    isolation: isolate;
+}
+
+.hero-avatar img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.38));
+    animation: avatarFloat 7s ease-in-out infinite;
+}
+
+.hero-avatar-glow {
+    position: absolute;
+    z-index: -2;
+    width: 190%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(154, 119, 208, 0.22), rgba(88, 62, 131, 0.07) 48%, transparent 72%);
+    filter: blur(18px);
+}
+
+.hero-avatar-orbit {
+    position: absolute;
+    z-index: -1;
+    width: 152%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(211, 193, 245, 0.16);
+    border-radius: 50%;
+    transform: rotateX(68deg) rotateZ(-18deg) translateY(16%);
+    box-shadow: 0 0 40px rgba(157, 125, 210, 0.07), inset 0 0 30px rgba(157, 125, 210, 0.035);
+}
+
+@keyframes avatarFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-avatar img {
+        animation: none;
+    }
 }
 
 /* Bento Grid 布局 */
@@ -1178,7 +1235,12 @@ a {
     }
     
     .hero-title {
-        font-size: 18vw;
+        font-size: 13vw;
+    }
+
+    .hero-avatar {
+        width: min(54vw, 200px);
+        margin-bottom: 1rem;
     }
     
     .contact-grid {
