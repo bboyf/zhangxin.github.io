@@ -169,12 +169,11 @@
                 scrollTrigger: { trigger: '.widgets-column', start: 'top 85%' }
             });
 
-            // 页脚 CTA
-            gsap.from('.footer-cta', {
-                y: 60,
-                opacity: 0.5,
-                scale: 0.9,
-                scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true }
+            // 联系区淡入
+            gsap.from('.contact-grid', {
+                y: 40,
+                opacity: 0,
+                scrollTrigger: { trigger: '.contact-grid', start: 'top 85%' }
             });
         }
 

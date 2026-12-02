@@ -53,6 +53,7 @@
         <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M13.2 5.2 20 12l-6.8 6.8-1.4-1.4 4.4-4.4H4v-2h12.2L11.8 6.6l1.4-1.4Z"/></symbol>
         <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 5.5h18v2.2H3V5.5Zm0 5.4h18v2.2H3v-2.2Zm0 5.4h18v2.2H3v-2.2Z"/></symbol>
         <symbol id="i-close" viewBox="0 0 24 24"><path d="M13.41 12l5.3-5.29-1.42-1.42L12 10.59 6.71 5.29 5.29 6.71 10.59 12l-5.3 5.29 1.42 1.42L12 13.41l5.29 5.3 1.42-1.42L13.41 12Z"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 1.6c-4.4 0-8 3.5-8 7.9 0 5.6 6.4 12.1 7.3 12.9.4.4 1 .4 1.4 0 .9-.8 7.3-7.3 7.3-12.9 0-4.4-3.6-7.9-8-7.9Zm0 11.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Z"/></symbol>
     </svg>
 
     <!-- 噪点叠加层 -->
@@ -318,19 +319,88 @@
 
     </div>
 
-    <!-- 页脚 -->
+    <!-- 页脚 / 联系区 -->
     <footer class="footer" id="contact">
-        <div class="footer-sticky">
-            <p class="footer-label">有合适的机会？</p>
-            <div class="footer-cta">
-                <a href="mailto:zx1732985615@163.com">联系我</a>
+        <div class="container">
+            <div class="contact-head">
+                <p class="footer-label">有合适的机会？</p>
+                <h2 class="contact-title">取得联系</h2>
+                <p class="contact-sub">想聊 Agent 应用、时间序列方向，或者只是对某个项目有疑问，都可以直接留言或发邮件，我一般一天内回复。</p>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© <span id="copyYear">2025</span> 小鑫. All rights reserved.</span>
-            <div class="footer-links">
-                <a href="https://github.com/bboyf" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <a href="mailto:zx1732985615@163.com">Email</a>
+
+            <div class="contact-grid">
+                <!-- 左：联系方式 -->
+                <div class="contact-info">
+                    <h3>联系方式</h3>
+                    <p class="contact-note">填右边的表单，或者用下面任意一种方式直接找到我。</p>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="ci-icon"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="mailto:zx1732985615@163.com">zx1732985615@163.com</a></p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="ci-icon"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></span>
+                            <div>
+                                <h4>GitHub</h4>
+                                <p><a href="https://github.com/bboyf" target="_blank" rel="noopener noreferrer">github.com/bboyf</a></p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="ci-icon"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span>
+                            <div>
+                                <h4>所在地</h4>
+                                <p>中国 · 可远程</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="contact-social">
+                        <h4>在这些地方找我</h4>
+                        <div class="contact-social-row">
+                            <a href="https://github.com/bboyf" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg></a>
+                            <a href="mailto:zx1732985615@163.com" aria-label="Email"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></a>
+                            <a href="#blog" aria-label="技术博客"><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右：留言表单 -->
+                <div class="contact-form-wrap">
+                    <form class="contact-form" action="https://formsubmit.co/zx1732985615@163.com" method="POST">
+                        <input type="hidden" name="_subject" value="来自个人主页的留言">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="c-name">你的名字</label>
+                                <input id="c-name" name="name" type="text" placeholder="怎么称呼你？" required>
+                            </div>
+                            <div class="field">
+                                <label for="c-email">你的邮箱</label>
+                                <input id="c-email" name="email" type="email" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="c-subject">主题</label>
+                            <input id="c-subject" name="subject" type="text" placeholder="想聊什么？" required>
+                        </div>
+                        <div class="field">
+                            <label for="c-msg">留言</label>
+                            <textarea id="c-msg" name="message" rows="5" placeholder="把背景和你的想法写清楚，我好一次读懂。" required></textarea>
+                        </div>
+                        <button class="contact-submit" type="submit">发送消息</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© <span id="copyYear">2025</span> 小鑫. All rights reserved.</span>
+                <div class="footer-links">
+                    <a href="https://github.com/bboyf" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="mailto:zx1732985615@163.com">Email</a>
+                </div>
             </div>
         </div>
     </footer>

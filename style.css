@@ -693,59 +693,235 @@ a {
     color: rgb(107 114 128);
 }
 
-/* 页脚 */
+/* 页脚 / 联系区 */
 .footer {
     position: relative;
-    min-height: 60vh;
     background: #111;
     color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    padding: 110px 0 60px;
     overflow: hidden;
 }
 
-.footer-sticky {
-    text-align: center;
+.contact-head {
+    max-width: 640px;
 }
 
 .footer-label {
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: rgb(156 163 175);
+    color: #9ca3af;
+    margin-bottom: 1rem;
+}
+
+.contact-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+}
+
+.contact-sub {
+    color: #9ca3af;
+    font-size: 0.95rem;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.55fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 4rem;
+}
+
+.contact-info h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+}
+
+.contact-note {
+    color: #9ca3af;
+    font-size: 0.875rem;
     margin-bottom: 2rem;
 }
 
-.footer-cta {
-    font-family: var(--font-display);
-    font-size: 8vw;
-    font-weight: 700;
-    line-height: 0.85;
-    overflow: hidden;
+.contact-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
 }
 
-.footer-cta a {
-    color: #fff;
+.contact-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+}
+
+.ci-icon {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgba(227, 225, 220, 0.08);
+    color: #E3E1DC;
+}
+
+.ci-icon .ico {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+}
+
+.contact-list h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.15rem;
+}
+
+.contact-list p,
+.contact-list p a {
+    font-size: 0.85rem;
+    color: #9ca3af;
     text-decoration: none;
-    display: inline-block;
-    transition: color 300ms;
+    word-break: break-all;
 }
 
-.footer-cta a:hover {
-    color: rgb(156 163 175);
+.contact-list p a:hover {
+    color: #E3E1DC;
+}
+
+.contact-social {
+    margin-top: 2.5rem;
+}
+
+.contact-social h4 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.9rem;
+}
+
+.contact-social-row {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.contact-social-row a {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgba(227, 225, 220, 0.08);
+    color: #9ca3af;
+    transition: background 250ms, color 250ms, transform 250ms;
+}
+
+.contact-social-row a:hover,
+.contact-social-row a:focus-visible {
+    background: #E3E1DC;
+    color: #121212;
+    transform: translateY(-2px);
+}
+
+.contact-social-row .ico {
+    width: 17px;
+    height: 17px;
+    fill: currentColor;
+}
+
+/* 留言表单 */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: 1.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(6px);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.field label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #d8d5d0;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.25);
+    color: #fff;
+    font: inherit;
+    font-size: 0.875rem;
+    transition: border-color 200ms, background 200ms;
+}
+
+.field textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: #6b7280;
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: rgba(227, 225, 220, 0.45);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.contact-submit {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 0;
+    border-radius: 8px;
+    background: #E3E1DC;
+    color: #121212;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(227, 225, 220, 0.15);
+    transition: box-shadow 300ms, transform 200ms;
+}
+
+.contact-submit:hover {
+    box-shadow: 0 0 25px rgba(227, 225, 220, 0.35);
+    transform: translateY(-1px);
 }
 
 .footer-bottom {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 2rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-top: 5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-bottom span,
@@ -755,10 +931,6 @@ a {
     text-decoration: none;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-}
-
-.footer-bottom a:hover {
-    color: #e5e7eb;
 }
 
 .footer-bottom a:hover {
@@ -908,8 +1080,25 @@ a {
         font-size: 18vw;
     }
     
-    .footer-cta {
-        font-size: 12vw;
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        margin-top: 2.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        padding: 72px 0 40px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-top: 3rem;
     }
     
     .profile-card {
