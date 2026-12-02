@@ -234,6 +234,17 @@ a {
     margin-top: 1.5rem;
 }
 
+/* Hero 粒子层 */
+.hero-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
 /* Hero 头像 */
 .hero-avatar {
     position: relative;

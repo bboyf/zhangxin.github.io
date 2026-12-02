@@ -154,6 +154,213 @@
             else window.addEventListener('load', start, { once: true });
         })();
 
+        // === Hero 粒子：漂浮 + 连线 + 鼠标吸引与尾迹 ===
+        (function initHeroParticles() {
+            var canvas = document.getElementById('heroParticles');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            var hero = canvas.parentElement;
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var LINK = 100;      // 粒子之间连线的最大距离
+            var MOUSE_R = 180;   // 鼠标影响半径
+            var dpr = 1, w = 0, h = 0;
+            var particles = [], trail = [];
+            var pointer = { x: 0, y: 0, active: false };
+            var raf = null, visible = true, resizeTimer = null;
+
+            function build() {
+                var count = Math.round(Math.max(26, Math.min(110, (w * h) / 15000)));
+                particles = [];
+                for (var i = 0; i < count; i++) {
+                    var ang = Math.random() * Math.PI * 2;
+                    var sp = 0.12 + Math.random() * 0.22;
+                    particles.push({
+                        x: Math.random() * w,
+                        y: Math.random() * h,
+                        vx: Math.cos(ang) * sp,
+                        vy: Math.sin(ang) * sp,
+                        bx: Math.cos(ang) * sp,
+                        by: Math.sin(ang) * sp,
+                        r: 0.8 + Math.random() * 1.5,
+                        a: 0.2 + Math.random() * 0.45,
+                        tw: Math.random() * Math.PI * 2,
+                        ts: 0.008 + Math.random() * 0.02
+                    });
+                }
+            }
+
+            function resize() {
+                var rect = hero.getBoundingClientRect();
+                w = Math.max(1, Math.round(rect.width));
+                h = Math.max(1, Math.round(rect.height));
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                canvas.width = Math.round(w * dpr);
+                canvas.height = Math.round(h * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                build();
+                if (reduce) draw();
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                var i, j, p, q, dx, dy, d2, d;
+
+                // 鼠标光晕
+                if (pointer.active) {
+                    var glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, MOUSE_R);
+                    glow.addColorStop(0, 'rgba(190, 174, 245, 0.10)');
+                    glow.addColorStop(1, 'rgba(190, 174, 245, 0)');
+                    ctx.fillStyle = glow;
+                    ctx.beginPath();
+                    ctx.arc(pointer.x, pointer.y, MOUSE_R, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // 粒子之间连线
+                for (i = 0; i < particles.length; i++) {
+                    p = particles[i];
+                    for (j = i + 1; j < particles.length; j++) {
+                        q = particles[j];
+                        dx = p.x - q.x;
+                        dy = p.y - q.y;
+                        d2 = dx * dx + dy * dy;
+                        if (d2 > LINK * LINK) continue;
+                        d = Math.sqrt(d2);
+                        ctx.strokeStyle = 'rgba(206, 190, 240, ' + ((1 - d / LINK) * 0.14).toFixed(3) + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(q.x, q.y);
+                        ctx.stroke();
+                    }
+                }
+
+                // 鼠标到附近粒子连线
+                if (pointer.active) {
+                    for (i = 0; i < particles.length; i++) {
+                        p = particles[i];
+                        dx = p.x - pointer.x;
+                        dy = p.y - pointer.y;
+                        d = Math.sqrt(dx * dx + dy * dy);
+                        if (d > MOUSE_R) continue;
+                        ctx.strokeStyle = 'rgba(227, 225, 220, ' + ((1 - d / MOUSE_R) * 0.32).toFixed(3) + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(pointer.x, pointer.y);
+                        ctx.lineTo(p.x, p.y);
+                        ctx.stroke();
+                    }
+                }
+
+                // 鼠标尾迹
+                for (i = 0; i < trail.length; i++) {
+                    var tp = trail[i];
+                    ctx.beginPath();
+                    ctx.arc(tp.x, tp.y, tp.r * tp.life, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(227, 225, 220, ' + (tp.life * 0.35).toFixed(3) + ')';
+                    ctx.fill();
+                }
+
+                // 粒子本体
+                for (i = 0; i < particles.length; i++) {
+                    p = particles[i];
+                    var alpha = p.a * (0.62 + 0.38 * Math.sin(p.tw));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(227, 225, 220, ' + alpha.toFixed(3) + ')';
+                    ctx.fill();
+                }
+            }
+
+            function step() {
+                raf = null;
+                for (var i = 0; i < particles.length; i++) {
+                    var p = particles[i];
+
+                    // 鼠标吸引：越近越强
+                    if (pointer.active) {
+                        var dx = pointer.x - p.x;
+                        var dy = pointer.y - p.y;
+                        var dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < MOUSE_R && dist > 0.5) {
+                            var f = (1 - dist / MOUSE_R) * 0.06;
+                            p.vx += (dx / dist) * f;
+                            p.vy += (dy / dist) * f;
+                        }
+                    }
+
+                    // 阻尼 + 缓慢回到基础漂移
+                    p.vx = p.vx * 0.965 + p.bx * 0.035;
+                    p.vy = p.vy * 0.965 + p.by * 0.035;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.tw += p.ts;
+
+                    if (p.x < -20) p.x = w + 20;
+                    else if (p.x > w + 20) p.x = -20;
+                    if (p.y < -20) p.y = h + 20;
+                    else if (p.y > h + 20) p.y = -20;
+                }
+
+                for (var t = trail.length - 1; t >= 0; t--) {
+                    trail[t].life -= 0.05;
+                    if (trail[t].life <= 0) trail.splice(t, 1);
+                }
+
+                draw();
+                if (visible) raf = window.requestAnimationFrame(step);
+            }
+
+            function start() {
+                if (raf || !visible || reduce) return;
+                raf = window.requestAnimationFrame(step);
+            }
+
+            function stop() {
+                if (raf) {
+                    window.cancelAnimationFrame(raf);
+                    raf = null;
+                }
+            }
+
+            window.addEventListener('pointermove', function (e) {
+                if (reduce) return;
+                var rect = hero.getBoundingClientRect();
+                var x = e.clientX - rect.left;
+                var y = e.clientY - rect.top;
+                if (y < -40 || y > rect.height + 40) {
+                    pointer.active = false;
+                    return;
+                }
+                pointer.x = x;
+                pointer.y = y;
+                pointer.active = true;
+                trail.push({ x: x, y: y, r: 1.4 + Math.random(), life: 1 });
+                if (trail.length > 26) trail.splice(0, trail.length - 26);
+            }, { passive: true });
+
+            document.addEventListener('mouseleave', function () { pointer.active = false; });
+            window.addEventListener('blur', function () { pointer.active = false; });
+
+            window.addEventListener('resize', function () {
+                window.clearTimeout(resizeTimer);
+                resizeTimer = window.setTimeout(resize, 150);
+            });
+
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (entries) {
+                    visible = entries[0].isIntersecting;
+                    if (visible) start();
+                    else stop();
+                }, { threshold: 0.02 }).observe(hero);
+            }
+
+            resize();
+            if (!reduce) start();
+        })();
+
         // === 动画初始化（库缺失或用户偏好减少动效时整体跳过） ===
         var useMotion = hasLibs && !reduceMotion;
 
