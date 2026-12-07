@@ -1,7 +1,34 @@
 {
-  "updated": "2026-11-26",
-  "count": 10,
+  "updated": "2026-12-07",
+  "count": 12,
   "posts": [
+    {
+      "title": "合流口没定，多 Agent 只是并行加班",
+      "slug": "2026-12-07-multi-agent-merge-point",
+      "date": "2026-12-07",
+      "tags": [
+        "多智能体",
+        "工程化",
+        "工具调用"
+      ],
+      "summary": "多个 coding agent 共享工作台，收益不来自并发调度，而来自写隔离与合流顺序。没有合流规则，并行只是把 debug 成本乘 N。",
+      "view": "多 Agent 编程平台的收益来自合流规则，不是调度并发；共享可写目录是负资产。",
+      "readingTime": 11,
+      "url": "blog/2026-12-07-multi-agent-merge-point.html"
+    },
+    {
+      "title": "论文可以删，锚点删不掉",
+      "slug": "2026-12-07-delete-paper-keeps-anchor",
+      "date": "2026-12-07",
+      "tags": [
+        "评测",
+        "工程化"
+      ],
+      "summary": "FrontierCS 2 删掉论文堵住了泄漏，但评分锚点只剩作者代码和那几个数，agent 会退化成读 repo 逆向工程，而不是做研究。",
+      "view": "删论文只切断了泄漏，锚点仍是作者代码，测出的是逆向工程能力而非科研能力。",
+      "readingTime": 8,
+      "url": "blog/2026-12-07-delete-paper-keeps-anchor.html"
+    },
     {
       "title": "多用户 agent 的坑多半在漏嘴，不在听懂",
       "slug": "2026-11-26-multi-user-voice-agent-leakage",

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>合流口没定，多 Agent 只是并行加班 | 小鑫的技术博客</title>
+<meta name="description" content="多个 coding agent 共享工作台，收益不来自并发调度，而来自写隔离与合流顺序。没有合流规则，并行只是把 debug 成本乘 N。">
+<meta name="author" content="小鑫">
+<meta name="theme-color" content="#121212">
+<link rel="canonical" href="https://bboyf.github.io/zhangxin.github.io/blog/2026-12-07-multi-agent-merge-point.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="合流口没定，多 Agent 只是并行加班">
+<meta property="og:description" content="多个 coding agent 共享工作台，收益不来自并发调度，而来自写隔离与合流顺序。没有合流规则，并行只是把 debug 成本乘 N。">
+<meta property="og:url" content="https://bboyf.github.io/zhangxin.github.io/blog/2026-12-07-multi-agent-merge-point.html">
+<meta property="og:image" content="https://bboyf.github.io/zhangxin.github.io/assets/og-card.png">
+<meta property="article:published_time" content="2026-12-07">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23121212'/%3E%3Ctext x='50' y='52' font-family='Microsoft YaHei,PingFang SC,sans-serif' font-size='58' font-weight='700' fill='%23ffffff' text-anchor='middle' dominant-baseline='central'%3E%E9%91%AB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../vendor/fonts.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<div class="noise" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="../index.html">小鑫</a>
+  <nav class="topnav">
+    <a href="../index.html#blog">全部文章</a>
+    <a href="../index.html">主页</a>
+  </nav>
+</header>
+<main class="article">
+  <p class="crumbs"><a href="../index.html#blog">技术博客</a> / <span>2026-12-07</span></p>
+  <h1>合流口没定，多 Agent 只是并行加班</h1>
+  <div class="meta">
+    <span>2026-12-07</span><span>约 11 分钟</span><span class="tag">多智能体</span><span class="tag">工程化</span><span class="tag">工具调用</span>
+  </div>
+  <p class="view-line"><strong>一句话观点：</strong>多 Agent 编程平台的收益来自合流规则，不是调度并发；共享可写目录是负资产。</p>
+  <article class="content">
+<h2>一个工作台里塞三个 agent，最先崩的是 git</h2>
+<p>InfoQ 这篇讲 Milletcode，把多个 AI 编程 agent 装进同一个工作台调度。我读完的第一反应不是「终于有平台了」，而是：这东西的难点不在编排界面，在你把三个 agent 指向同一个 repo 之后，<code>git status</code> 会变成什么样。</p>
+<p>我自己的项目里有过一个很具体的对照。世界杯预测引擎那套四层约束（资料库锁死 / 方法论固化 / 输出契约 / 动态更新）是单 agent 的产物，但它跑在 GitHub Actions 上，每天自动更新数据、重算、提交。我试过让两个 agent 同时改它：一个改 <code>data/</code> 下的抓取脚本，一个改 <code>engine/</code> 下的权重逻辑。文件上完全不重叠，结果还是撞了——它们都改了 <code>requirements.txt</code>，还都跑了同一条 pytest，第二个跑的时候把第一个生成的中间文件覆盖了。</p>
+<p>这不是模型能力问题，是共享可变状态的问题。</p>
+<h2>我要反驳的那个说法</h2>
+<p>流行说法大概是这样：「多 Agent 编程的关键是让 agent 之间互相 review、互相讨论，通过协作涌现出更好的方案。」不少工作台的产品文案也往这个方向写，把「agent 之间能对话」当核心卖点。</p>
+<p>我的反驳是：写代码这件事上，agent 之间的通信带宽低得可怜，而冲突成本高得离谱。两个 agent 来回讨论三轮，交换的信息量大概相当于一段两百行的 diff；但同一次讨论里它们对同一个文件的两次写入，需要人来判断保留哪一份。收益和成本差一个数量级。</p>
+<p>更实际的一点：互相 review 要成立，前提是 review 的一方有一份稳定的、可独立读取的产物。如果两个 agent 共享可写目录，那个「产物」随时在变，review 的结论就没有锚点。所以我见过的多 agent 增益，绝大多数来自任务切分的正交性，而不是来自对话次数。</p>
+<h2>隔离粒度是 commit，不是目录</h2>
+<p>我现在的做法是：每个 agent 一个独立 git worktree，各自一条分支，各自一个可写范围，只允许改自己 scope 里的路径，越界直接打回。合流在主仓库单线程排队做。</p>
+<pre class="code-block" data-lang="python"><code>import subprocess
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+
+def git(repo, *args, check=True):
+    p = subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(repo), *args],
+                       capture_output=True, text=True)
+    if check and p.returncode != 0:
+        raise RuntimeError(f&quot;git {' '.join(args)}: {p.stderr.strip()}&quot;)
+    return p.stdout.strip()
+
+
+@dataclass
+class Task:
+    name: str
+    scope: tuple
+    branch: str = &quot;&quot;
+    worktree: Path = None
+
+
+class Workbench:
+    &quot;&quot;&quot;每个 agent 一条 worktree + 一条分支，合流在 base 上单线程排队。&quot;&quot;&quot;
+
+    def __init__(self, repo, base=&quot;main&quot;):
+        self.repo = Path(repo).resolve()
+        self.base = base
+        self.root = Path(tempfile.mkdtemp(prefix=&quot;wb-&quot;))
+        self.pending = []
+
+    def spawn(self, task):
+        task.branch = f&quot;agent/{task.name}&quot;
+        task.worktree = self.root / task.name
+        git(self.repo, &quot;worktree&quot;, &quot;add&quot;, &quot;-b&quot;, task.branch,
+            str(task.worktree), self.base)
+        return task.worktree
+
+    def collect(self, task, message):
+        wt = task.worktree
+        git(wt, &quot;add&quot;, &quot;-A&quot;)
+        if not git(wt, &quot;status&quot;, &quot;--porcelain&quot;):
+            return &quot;empty&quot;
+        changed = git(wt, &quot;diff&quot;, &quot;--cached&quot;, &quot;--name-only&quot;).splitlines()
+        outside = [f for f in changed
+                   if not any(f.startswith(s) for s in task.scope)]
+        if outside:
+            git(wt, &quot;reset&quot;)
+            raise ValueError(f&quot;{task.name} 越界改动: {outside}&quot;)
+        git(wt, &quot;-c&quot;, &quot;user.name=agent&quot;, &quot;-c&quot;, &quot;user.email=agent@local&quot;,
+            &quot;commit&quot;, &quot;-m&quot;, message)
+        self.pending.append(task)
+        return &quot;staged&quot;
+
+    def merge_all(self):
+        report = []
+        for task in list(self.pending):
+            r = subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(task.worktree), &quot;rebase&quot;, self.base],
+                               capture_output=True, text=True)
+            if r.returncode != 0:
+                subprocess.run([&quot;git&quot;, &quot;-C&quot;, str(task.worktree), &quot;rebase&quot;, &quot;--abort&quot;],
+                               capture_output=True, text=True)
+                report.append((task.name, &quot;conflict&quot;))
+                continue
+            git(self.repo, &quot;checkout&quot;, self.base)
+            git(self.repo, &quot;merge&quot;, &quot;--ff-only&quot;, task.branch)
+            self.pending.remove(task)
+            report.append((task.name, &quot;merged&quot;))
+        return report
+
+    def close(self, task):
+        git(self.repo, &quot;worktree&quot;, &quot;remove&quot;, &quot;--force&quot;, str(task.worktree), check=False)
+        git(self.repo, &quot;branch&quot;, &quot;-D&quot;, task.branch, check=False)
+
+
+if __name__ == &quot;__main__&quot;:
+    wb = Workbench(&quot;.&quot;)
+    a = wb.spawn(Task(&quot;fetch&quot;, scope=(&quot;data/&quot;, &quot;requirements.txt&quot;)))
+    b = wb.spawn(Task(&quot;engine&quot;, scope=(&quot;engine/&quot;,)))
+    # 两个 agent 分别在 a、b 目录里干活，彼此看不见对方的写入
+    wb.collect(a, &quot;feat: 抓取脚本加超时重试&quot;)
+    wb.collect(b, &quot;feat: 权重按时间衰减&quot;)
+    for name, status in wb.merge_all():
+        print(f&quot;{name}: {status}&quot;)</code></pre>
+<p>两个细节值得说。<code>scope</code> 检查放在 <code>git add</code> 之后、<code>commit</code> 之前，越界就 reset，坏改动进不了分支。合流阶段的 rebase 在各自 worktree 里做，主仓库只负责 <code>merge --ff-only</code>——不是快进就说明有人绕过了队列，直接失败比自动 merge 安全。</p>
+<h2>合流顺序必须是单线程的</h2>
+<p>调度器可以并发，合流不能。我的队列是 FIFO：第一个任务 rebase 失败就被退回，第二个任务继续基于原 base 前进。这里有个取舍，FIFO 会让卡住的任务一直卡住，后面的任务可能反复冲突。我选它是因为可解释——出问题时我能指着队列说「它排第三，前面两个合完了才轮到它」。</p>
+<p>这和 MoneyTrack 那边的经验一致。ArkTS + ArkUI 的四层解耦架构里，AI 智能记账模块要动数据层和 UI 层，我让 agent 一次只动一层，改完跑一遍本地数据库的迁移测试再进下一层。不是慢工出细活，是一旦两层同时动，出错时我分不清是 schema 变了还是渲染绑定错了。</p>
+<h2>对我的项目意味着什么</h2>
+<p>Milletcode 这类平台对我有用的地方，不是「能同时开几个 agent」，是它把 agent 的产出变成了工作台里可比较、可回退的对象。如果它内部没做写隔离，我宁可在外面用 worktree 自己搭一层，成本也就上面那几十行。</p>
+<p>人脸识别监控那套 Django + dlib 系统同理：我从不让 agent 同时改推理逻辑和摄像头权限自检，因为后者的 bug 表现是「画面黑屏」，前者是「框错位」，两个一起出现时日志里全是噪音。DjangoFilm 那边也一样，Spark 协同过滤和 Redis 缓存层的改动，串行做比并行省时间。</p>
+<h2>我的判断可能错在哪</h2>
+<p>反方最强的论点是：真实项目里任务切分往往不正交，硬切反而制造假边界。一个重构要改接口定义、调用方、测试，三处必须一起改才编译得过。这种情况下 worktree 隔离会退化成三次 rebase 冲突，比单 agent 串行还慢。</p>
+<p>这个反驳我认。我的回应是：那就别并行，重构类任务本来就该单线程。多 Agent 的适用边界是「可切分且切分后各自可验证」，不是「所有任务」。如果 Milletcode 的实践里真有大量非正交任务跑得很好，说明它解决的问题和我说的问题不是同一个。我没有实测过它的实现，以上只是从工程角度推的。</p>
+  </article>
+  <footer class="article-footer">
+    <p>本文为个人技术观察，欢迎在 <a href="https://github.com/bboyf/zhangxin.github.io" target="_blank" rel="noopener noreferrer">GitHub</a> 上讨论或指正。</p>
+    <a class="back" href="../index.html#blog">← 返回文章列表</a>
+  </footer>
+</main>
+</body>
+</html>

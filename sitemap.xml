@@ -7,6 +7,8 @@
     </url>
 <!-- blog:start -->
     <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+    <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-12-07-multi-agent-merge-point.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-12-07-delete-paper-keeps-anchor.html</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-26-multi-user-voice-agent-leakage.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-26-coding-agents-visual-reasoning.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://bboyf.github.io/zhangxin.github.io/blog/2026-11-23-privilege-separation-for-agent-evals.html</loc><lastmod>2026-11-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>

@@ -43,5 +43,17 @@
     "url": "https://arxiv.org/abs/2611.34920v1",
     "title": "多用户 agent 的坑多半在漏嘴，不在听懂",
     "date": "2026-11-26"
+  },
+  {
+    "url": "https://bair.berkeley.edu/blog/2026/12/03/fcs2/",
+    "source": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2",
+    "title": "论文可以删，锚点删不掉",
+    "date": "2026-12-07"
+  },
+  {
+    "url": "https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&utm_medium=article",
+    "source": "把 AI 编程智能体装进同一个工作台：开源多 Agent 调度平台 Milletcode 实践",
+    "title": "合流口没定，多 Agent 只是并行加班",
+    "date": "2026-12-07"
   }
 ]
