@@ -55,5 +55,17 @@
     "source": "把 AI 编程智能体装进同一个工作台：开源多 Agent 调度平台 Milletcode 实践",
     "title": "合流口没定，多 Agent 只是并行加班",
     "date": "2026-12-07"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.19026v1",
+    "source": "A$τ$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
+    "title": "每轮都成交的市场，可能已经零利润",
+    "date": "2026-12-14"
+  },
+  {
+    "url": "https://www.infoq.cn/article/RJ7irfhhxdy5PpNDCpQh?utm_source=rss&utm_medium=article",
+    "source": "IDE 退居二线、自家 Coding Agent 难敌 Claude Code：JetBrains 复盘败局与出路",
+    "title": "索引很便宜，失败现场很贵",
+    "date": "2026-12-14"
   }
 ]

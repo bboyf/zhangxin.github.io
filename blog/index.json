@@ -1,7 +1,34 @@
 {
-  "updated": "2026-12-07",
-  "count": 12,
+  "updated": "2026-12-14",
+  "count": 14,
   "posts": [
+    {
+      "title": "每轮都成交的市场，可能已经零利润",
+      "slug": "2026-12-14-market-deal-rate-blindspot",
+      "date": "2026-12-14",
+      "tags": [
+        "多智能体",
+        "评测",
+        "工程化"
+      ],
+      "summary": "AτA 把 agent 评测推到市场交互层。判断：单条轨迹的完成率不能预测部署效果，该看分配结果相对市场基线的偏离。",
+      "view": "多 Agent 评测该看分配结果相对市场基线的偏离，不是任务完成率。",
+      "readingTime": 6,
+      "url": "blog/2026-12-14-market-deal-rate-blindspot.html"
+    },
+    {
+      "title": "索引很便宜，失败现场很贵",
+      "slug": "2026-12-14-agent-needs-failure-context",
+      "date": "2026-12-14",
+      "tags": [
+        "工程化",
+        "工具调用"
+      ],
+      "summary": "JetBrains 的复盘说明符号索引在 Agent 时代贬值。Coding Agent 缺的是可复现的失败现场，不是更聪明的补全；附一个把失败压成 JSON 的脚本。",
+      "view": "Coding Agent 的竞争力不在编辑器索引，而在能否拿到可复现的失败现场。",
+      "readingTime": 9,
+      "url": "blog/2026-12-14-agent-needs-failure-context.html"
+    },
     {
       "title": "合流口没定，多 Agent 只是并行加班",
       "slug": "2026-12-07-multi-agent-merge-point",
@@ -138,32 +165,6 @@
       "view": "长程 agent 的稀缺资源不是上下文长度，是可学习的遗忘策略。",
       "readingTime": 8,
       "url": "blog/2026-11-16-long-horizon-agent-forgetting.html"
-    },
-    {
-      "title": "记忆该学出来，不该检索出来",
-      "slug": "2026-11-16-learned-memory-over-vector-store",
-      "date": "2026-11-16",
-      "tags": [
-        "上下文",
-        "工程化"
-      ],
-      "summary": "Gamer 摘要里真正的信号不是通用，而是记忆管理进了可训练架构。向量库加 top-k 是把工程启发式当成架构，在长程任务上会静默失败。",
-      "view": "长程 Agent 的记忆该由策略学出来，向量库加 top-k 只是把工程启发式当成了架构。",
-      "readingTime": 7,
-      "url": "blog/2026-11-16-learned-memory-over-vector-store.html"
-    },
-    {
-      "title": "Agent 的瓶颈不是模型，是输出契约",
-      "slug": "2026-11-16-agent-output-contract",
-      "date": "2026-11-16",
-      "tags": [
-        "工程化",
-        "上下文"
-      ],
-      "summary": "换更强的模型对多数 Agent 项目的收益，比把输出契约写死要小；先把结构约束做对，再谈模型升级。",
-      "view": "大多数 Agent 项目卡在输出不可解析、不可复现，而不是模型不够聪明。",
-      "readingTime": 5,
-      "url": "blog/2026-11-16-agent-output-contract.html"
     }
   ]
 }
